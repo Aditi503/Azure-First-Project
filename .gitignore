@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Flask sessions
+flask_session/
+
+# Environment variables
+.env
+config.py
+
+# OS files
+.DS_Store
