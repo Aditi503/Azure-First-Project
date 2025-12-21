@@ -11,6 +11,7 @@ flask_session/
 # Environment variables
 .env
 config.py
+ProjectOutline.txt
 
 # OS files
 .DS_Store
