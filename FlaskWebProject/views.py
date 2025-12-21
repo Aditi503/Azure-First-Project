@@ -13,6 +13,14 @@ from flask_login import current_user, login_user, logout_user, login_required
 from FlaskWebProject.models import User, Post
 import msal
 import uuid
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 imageSourceUrl = 'https://'+ app.config['BLOB_ACCOUNT']  + '.blob.core.windows.net/' + app.config['BLOB_CONTAINER']  + '/'
 
@@ -66,6 +74,7 @@ def login():
     if form.validate_on_submit():
         user = User.query.filter_by(username=form.username.data).first()
         if user is None or not user.check_password(form.password.data):
+            logger.warning("Invalid login attempt")
             flash('Invalid username or password')
             return redirect(url_for('login'))
         login_user(user, remember=form.remember_me.data)
@@ -118,6 +127,7 @@ def authorized():
         # For simplicity, all Microsoft-authenticated users are mapped to admin.
         user = User.query.filter_by(username="admin").first()
         login_user(user)
+        logger.info("Admin logged in successfully")
 
         # Save the token cache back into session if it was updated.
         _save_cache(cache)
@@ -127,6 +137,7 @@ def authorized():
 @app.route('/logout')
 def logout():
     logout_user()
+    logger.info("User logged out")
 
     if session.get("user"):  # Used MS Login
         # Clears all session data including tokens and user details.
